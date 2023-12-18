@@ -1,0 +1,22 @@
+d3.csv("data/output.csv").then((data) => {
+  console.log(data);
+
+  // convert strings to numbers
+  data.forEach((d) => {
+    d["2015"] = +d["2015"];
+
+    // Remove commas and then convert to a number
+    d.Plastic_Waste = +d.Plastic_Waste.replace(/,/g, "");
+    d.Inadequately_Managed = +d.Inadequately_Managed.replace(/,/g, "");
+  });
+
+  // // initialize chart
+  // timeline = new Timeline(
+  //   {
+  //     parentElement: "#vis",
+  //   },
+  //   data
+  // );
+  // // render chart
+  // timeline.updateVis();
+});
