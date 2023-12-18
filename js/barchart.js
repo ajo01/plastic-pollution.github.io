@@ -7,7 +7,7 @@ class BarChart {
     this.config = {
       parentElement: _config.parentElement,
       containerWidth: 1000,
-      containerHeight: 1500,
+      containerHeight: 2000,
       margin: {
         top: 50,
         right: 100,
@@ -23,10 +23,8 @@ class BarChart {
   initVis() {
     let vis = this;
 
-    // Sort the array by the specified property
     vis.data = vis.data.sort(function (a, b) {
-      // Use localeCompare for string comparison
-      return b["Country"].localeCompare(a["Country"]);
+      return a["Plastic_Waste"] - b["Plastic_Waste"];
     });
 
     vis.width =
@@ -54,14 +52,16 @@ class BarChart {
       );
 
     vis.xScale = d3.scaleLinear().range([0, vis.width]);
-    vis.yScale = d3.scaleBand().range([vis.height, 0]);
+    vis.yScale = d3.scaleBand().range([vis.height, 0]).padding(0.2);
 
     vis.yAxis = d3.axisLeft(vis.yScale).ticks(100).tickSize(vis.width);
     vis.xAxis = d3
       .axisBottom(vis.xScale)
       .tickSize(0)
       .ticks(5)
-      .tickFormat((d) => `${d * 100}%`);
+      .tickFormat((d, i) => {
+        return `${d}%`;
+      });
 
     // append x and y axis element to chart
     vis.xAxisG = vis.chart
@@ -72,6 +72,8 @@ class BarChart {
       .append("g")
       .attr("transform", `translate(${vis.width},0)`)
       .attr("class", "bar-y-axis");
+
+    vis.colors = [];
   }
 
   // Prepare data and scales
@@ -79,7 +81,7 @@ class BarChart {
     let vis = this;
 
     vis.yScale.domain(vis.data.map((d) => d.Country));
-    vis.xScale.domain([0, d3.max(vis.data, (d) => d.Inadequately_Managed)]);
+    vis.xScale.domain([0, 100]);
 
     vis.renderVis();
   }
@@ -88,14 +90,43 @@ class BarChart {
   renderVis() {
     let vis = this;
 
+    vis.barShadows = vis.chart
+      .selectAll(".bar-shadow")
+      .data(vis.data)
+      .join("rect")
+      .attr("class", "bar-shadow")
+      .attr("x", 0)
+      .attr("y", (d) => vis.yScale(d["Country"]))
+      .attr("width", vis.width)
+      .attr("height", vis.yScale.bandwidth());
+
     vis.bar = vis.chart
       .selectAll(".bar")
       .data(vis.data)
       .join("rect")
+      .attr("class", "bar")
       .attr("x", 0)
       .attr("y", (d) => vis.yScale(d["Country"]))
-      .attr("width", (d) => vis.width - vis.xScale(d["Inadequately_Managed"]))
+      .attr("width", (d) => vis.xScale(d["Inadequately_Managed"]))
       .attr("height", vis.yScale.bandwidth());
+
+    vis.chart
+      .selectAll(".tick-label")
+      .data(vis.data)
+      .enter()
+      .append("text")
+      .attr("class", "tick-label")
+      .attr("x", function (d) {
+        return vis.xScale(d["Inadequately_Managed"]) + 15;
+      })
+      .attr("y", function (d) {
+        return vis.yScale(d["Country"]) + vis.yScale.bandwidth() - 4;
+      })
+      .text(function (d) {
+        return `${d["Inadequately_Managed"]}%`;
+      })
+      .style("text-anchor", "middle")
+      .style("font-size", "10px");
 
     vis.xAxisG.call(vis.xAxis);
     vis.yAxisG.call(vis.yAxis);
