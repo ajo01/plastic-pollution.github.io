@@ -11,12 +11,12 @@ d3.csv("data/output.csv").then((data) => {
   });
 
   // // initialize chart
-  // timeline = new Timeline(
-  //   {
-  //     parentElement: "#vis",
-  //   },
-  //   data
-  // );
-  // // render chart
-  // timeline.updateVis();
+  bar = new BarChart(
+    {
+      parentElement: "#vis",
+    },
+    data
+  );
+  // render chart
+  bar.updateVis();
 });
