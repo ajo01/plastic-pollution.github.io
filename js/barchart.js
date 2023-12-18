@@ -88,6 +88,15 @@ class BarChart {
   renderVis() {
     let vis = this;
 
+    vis.bar = vis.chart
+      .selectAll(".bar")
+      .data(vis.data)
+      .join("rect")
+      .attr("x", 0)
+      .attr("y", (d) => vis.yScale(d["Country"]))
+      .attr("width", (d) => vis.width - vis.xScale(d["Inadequately_Managed"]))
+      .attr("height", vis.yScale.bandwidth());
+
     vis.xAxisG.call(vis.xAxis);
     vis.yAxisG.call(vis.yAxis);
   }
