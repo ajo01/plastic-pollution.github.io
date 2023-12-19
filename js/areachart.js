@@ -9,9 +9,9 @@ class AreaChart {
       containerWidth: 300,
       containerHeight: 2400,
       margin: {
-        top: 100,
+        top: 150,
         right: 80,
-        bottom: 50,
+        bottom: 100,
         left: 80,
       },
     };
@@ -71,7 +71,7 @@ class AreaChart {
       .style("font-size", "12px");
 
     vis.yScale = d3.scaleBand().range([vis.height, 0]).padding(0.2);
-    vis.radiusScale = d3.scaleSqrt().range([0, 35]);
+    vis.radiusScale = d3.scaleSqrt().range([5, 35]);
   }
 
   updateVis() {

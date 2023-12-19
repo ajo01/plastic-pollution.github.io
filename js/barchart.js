@@ -9,10 +9,10 @@ class BarChart {
       containerWidth: 1100,
       containerHeight: 2400,
       margin: {
-        top: 100,
+        top: 150,
         right: 50,
-        bottom: 50,
-        left: 150,
+        bottom: 100,
+        left: 200,
       },
     };
     this.data = data;
@@ -89,6 +89,14 @@ class BarChart {
       .append("g")
       .attr("transform", `translate(${vis.width},0)`)
       .attr("class", "bar-y-axis");
+
+    vis.chart
+      .append("text")
+      .attr("x", vis.width / 2)
+      .attr("y", -70)
+      .text("Share of plastic inadequately managed (%)")
+      .style("text-anchor", "middle")
+      .style("font-size", "12px");
   }
 
   // Prepare data and scales
