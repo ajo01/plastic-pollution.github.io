@@ -180,7 +180,7 @@ class BarChart {
               .html(`
               <div>${d.Country}</div>
             <div>${numberWithCommas(
-              Math.round(d.Plastic_Waste / 100)
+              Math.round(d.Plastic_Waste / 1000)
             )} tonnes of plastic waste generated / day</div>
             <div class="tooltip-cost">Rank ${i + 1}/105</div>
           `);
