@@ -1,5 +1,5 @@
 body {
-  background: rgb(222, 222, 222);
+  background: rgb(17, 50, 81);
   font-family: Arial, Helvetica, sans-serif !important;
 }
 
@@ -15,26 +15,30 @@ body {
   display: none;
 }
 
+text {
+  fill: white;
+}
+
 .asia {
   fill: #8f8ce6;
 }
 
 .south-america {
-  fill: yellow;
+  fill: #ffd580;
 }
 
 .europe {
-  fill: pink;
+  fill: rgb(255, 130, 157);
 }
 
 .north-america {
-  fill: green;
+  fill: rgb(182, 219, 141);
 }
 
 .africa {
-  fill: blue;
+  fill: rgb(113, 172, 239);
 }
 
 .oceania {
-  fill: turquoise;
+  fill: rgb(101, 223, 199);
 }
