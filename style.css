@@ -12,11 +12,24 @@ body {
 }
 
 .tick line {
+  stroke: rgba(255, 255, 255, 0.075);
+}
+
+.bar-y-axis .tick line {
   display: none;
 }
 
 text {
   fill: white;
+}
+
+circle {
+  fill-opacity: 0.6;
+}
+
+.point .asia {
+  stroke: #8f8ce6;
+  stroke-width: 2px;
 }
 
 .asia {

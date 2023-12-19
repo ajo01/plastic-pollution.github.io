@@ -19,4 +19,13 @@ d3.csv("data/output.csv").then((data) => {
   );
   // render chart
   bar.updateVis();
+
+  area = new AreaChart(
+    {
+      parentElement: "#area",
+    },
+    data
+  );
+  // render chart
+  area.updateVis();
 });

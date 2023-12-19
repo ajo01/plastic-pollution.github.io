@@ -57,6 +57,13 @@ class BarChart {
     vis.yAxis = d3.axisLeft(vis.yScale).ticks(100).tickSize(vis.width);
     vis.xAxis = d3
       .axisBottom(vis.xScale)
+      .tickSize(vis.height)
+      .ticks(5)
+      .tickFormat((d, i) => {
+        return `${d}%`;
+      });
+    vis.xAxisTop = d3
+      .axisTop(vis.xScale)
       .tickSize(0)
       .ticks(5)
       .tickFormat((d, i) => {
@@ -66,14 +73,16 @@ class BarChart {
     // append x and y axis element to chart
     vis.xAxisG = vis.chart
       .append("g")
-      .attr("transform", `translate(0,-20)`)
+      .attr("transform", `translate(0,0)`)
+      .attr("class", "bar-x-axis");
+    vis.xAxisTopG = vis.chart
+      .append("g")
+      .attr("transform", `translate(0,0)`)
       .attr("class", "bar-x-axis");
     vis.yAxisG = vis.chart
       .append("g")
       .attr("transform", `translate(${vis.width},0)`)
       .attr("class", "bar-y-axis");
-
-    vis.colors = [];
   }
 
   // Prepare data and scales
@@ -114,7 +123,7 @@ class BarChart {
       .attr("y", (d) => vis.yScale(d["Country"]))
       .attr("width", vis.width)
       .attr("height", vis.yScale.bandwidth())
-      .style("fill-opacity", 0.2);
+      .style("fill-opacity", 0.1);
 
     vis.bar = vis.chart
       .selectAll(".bar")
@@ -145,6 +154,7 @@ class BarChart {
       .style("font-size", "10px");
 
     vis.xAxisG.call(vis.xAxis);
+    vis.xAxisTopG.call(vis.xAxisTop);
     vis.yAxisG.call(vis.yAxis);
   }
 }
