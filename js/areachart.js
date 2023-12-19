@@ -27,8 +27,6 @@ class AreaChart {
       return a["Plastic_Waste"] - b["Plastic_Waste"];
     });
 
-    console.log(vis.data);
-
     vis.width =
       vis.config.containerWidth -
       vis.config.margin.left -
