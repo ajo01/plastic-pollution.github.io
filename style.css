@@ -3,6 +3,10 @@ body {
   font-family: Arial, Helvetica, sans-serif !important;
 }
 
+.container {
+  display: flex;
+}
+
 .domain {
   display: none;
 }
@@ -11,11 +15,26 @@ body {
   display: none;
 }
 
-.bar {
+.asia {
   fill: #8f8ce6;
 }
 
-.bar-shadow {
-  fill: #8f8ce6;
-  opacity: 0.2;
+.south-america {
+  fill: yellow;
+}
+
+.europe {
+  fill: pink;
+}
+
+.north-america {
+  fill: green;
+}
+
+.africa {
+  fill: blue;
+}
+
+.oceania {
+  fill: turquoise;
 }

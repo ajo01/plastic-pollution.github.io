@@ -90,21 +90,37 @@ class BarChart {
   renderVis() {
     let vis = this;
 
+    const colorClass = (region) => {
+      if (
+        region === "Asia" ||
+        region === "Europe" ||
+        region === "Africa" ||
+        region === "Oceania"
+      ) {
+        return region.toLowerCase();
+      } else if (region === "South America") {
+        return "south-america";
+      } else if (region === "North America") {
+        return "north-america";
+      }
+    };
+
     vis.barShadows = vis.chart
       .selectAll(".bar-shadow")
       .data(vis.data)
       .join("rect")
-      .attr("class", "bar-shadow")
+      .attr("class", (d) => colorClass(d.Region))
       .attr("x", 0)
       .attr("y", (d) => vis.yScale(d["Country"]))
       .attr("width", vis.width)
-      .attr("height", vis.yScale.bandwidth());
+      .attr("height", vis.yScale.bandwidth())
+      .style("fill-opacity", 0.2);
 
     vis.bar = vis.chart
       .selectAll(".bar")
       .data(vis.data)
       .join("rect")
-      .attr("class", "bar")
+      .attr("class", (d) => `bar ${colorClass(d.Region)}`)
       .attr("x", 0)
       .attr("y", (d) => vis.yScale(d["Country"]))
       .attr("width", (d) => vis.xScale(d["Inadequately_Managed"]))
