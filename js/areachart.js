@@ -27,6 +27,8 @@ class AreaChart {
       return a["Plastic_Waste"] - b["Plastic_Waste"];
     });
 
+    console.log(vis.data);
+
     vis.width =
       vis.config.containerWidth -
       vis.config.margin.left -
@@ -60,15 +62,24 @@ class AreaChart {
       .attr("x2", 0)
       .attr("y2", vis.height);
 
+    vis.chart
+
+      .append("text")
+      .attr("x", 0)
+      .attr("y", -10)
+      .text("GDP per capita ($)")
+      .style("text-anchor", "middle")
+      .style("font-size", "12px");
+
     vis.yScale = d3.scaleBand().range([vis.height, 0]).padding(0.2);
-    vis.radiusScale = d3.scaleSqrt().range([0, 30]);
+    vis.radiusScale = d3.scaleSqrt().range([0, 35]);
   }
 
   updateVis() {
     let vis = this;
 
     vis.yScale.domain(vis.data.map((d) => d.Country));
-    vis.radiusScale.domain(d3.extent(vis.data, (d) => d["2015"]));
+    vis.radiusScale.domain([0, d3.max(vis.data, (d) => d["2015"])]);
 
     vis.renderVis();
   }

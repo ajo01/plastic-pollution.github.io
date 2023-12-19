@@ -1,5 +1,14 @@
+:root {
+  --purple: #8f8ce6;
+  --turquoise: rgb(101, 223, 199);
+  --green: rgb(182, 219, 141);
+  --blue: rgb(114, 177, 249);
+  --yellow: #ffd580;
+  --pink: rgb(255, 130, 157);
+}
+
 body {
-  background: rgb(17, 50, 81);
+  background: rgb(17, 48, 81);
   font-family: Arial, Helvetica, sans-serif !important;
 }
 
@@ -27,31 +36,48 @@ circle {
   fill-opacity: 0.6;
 }
 
-.point .asia {
-  stroke: #8f8ce6;
-  stroke-width: 2px;
+.point.asia {
+  stroke: var(--purple);
+}
+
+.point.south-america {
+  stroke: var(--yellow);
+}
+
+.point.europe {
+  stroke: var(--pink);
+}
+
+.point.north-america {
+  stroke: var(--green);
+}
+.point.africa {
+  stroke: var(--blue);
+}
+.point.oceania {
+  stroke: var(--turquoise);
 }
 
 .asia {
-  fill: #8f8ce6;
+  fill: var(--purple);
 }
 
 .south-america {
-  fill: #ffd580;
+  fill: var(--yellow);
 }
 
 .europe {
-  fill: rgb(255, 130, 157);
+  fill: var(--pink);
 }
 
 .north-america {
-  fill: rgb(182, 219, 141);
+  fill: var(--green);
 }
 
 .africa {
-  fill: rgb(113, 172, 239);
+  fill: var(--blue);
 }
 
 .oceania {
-  fill: rgb(101, 223, 199);
+  fill: var(--turquoise);
 }

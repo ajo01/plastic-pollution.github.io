@@ -1,6 +1,4 @@
 d3.csv("data/output.csv").then((data) => {
-  console.log(data);
-
   // convert strings to numbers
   data.forEach((d) => {
     d["2015"] = +d["2015"];
