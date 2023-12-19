@@ -178,9 +178,10 @@ class BarChart {
               .style("left", event.pageX + vis.config.tooltipPadding + "px")
               .style("top", event.pageY + vis.config.tooltipPadding + "px")
               .html(`
-            <div class="tooltip-title">${numberWithCommas(
+              <div>${d.Country}</div>
+            <div>${numberWithCommas(
               Math.round(d.Plastic_Waste / 100)
-            )} tonnes of plastic waste generated per day</div>
+            )} tonnes of plastic waste generated / day</div>
             <div class="tooltip-cost">Rank ${i + 1}/105</div>
           `);
           })
