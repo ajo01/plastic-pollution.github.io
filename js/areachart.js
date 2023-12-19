@@ -14,7 +14,7 @@ class AreaChart {
         bottom: 100,
         left: 80,
       },
-      tooltipPadding: 15,
+      tooltipPadding: 10,
     };
     this.data = data;
     this.initVis();
