@@ -99,8 +99,9 @@ h1 {
   width: 800px;
 }
 
-.description span {
+.description a {
   font-style: italic;
+  color: rgba(255, 255, 255, 0.805);
 }
 
 .line {
