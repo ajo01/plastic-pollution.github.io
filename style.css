@@ -29,7 +29,8 @@ body {
 }
 
 text {
-  fill: white;
+  fill: rgb(240, 240, 240);
+  text-transform: uppercase;
 }
 
 circle {

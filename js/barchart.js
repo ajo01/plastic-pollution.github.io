@@ -6,11 +6,11 @@ class BarChart {
   constructor(_config, data) {
     this.config = {
       parentElement: _config.parentElement,
-      containerWidth: 1000,
-      containerHeight: 2000,
+      containerWidth: 1100,
+      containerHeight: 2400,
       margin: {
-        top: 50,
-        right: 100,
+        top: 100,
+        right: 50,
         bottom: 50,
         left: 150,
       },
@@ -54,17 +54,23 @@ class BarChart {
     vis.xScale = d3.scaleLinear().range([0, vis.width]);
     vis.yScale = d3.scaleBand().range([vis.height, 0]).padding(0.2);
 
-    vis.yAxis = d3.axisLeft(vis.yScale).ticks(100).tickSize(vis.width);
+    vis.yAxis = d3
+      .axisLeft(vis.yScale)
+      .ticks(100)
+      .tickSize(vis.width)
+      .tickPadding(10);
     vis.xAxis = d3
       .axisBottom(vis.xScale)
       .tickSize(vis.height)
       .ticks(5)
+      .tickPadding(10)
       .tickFormat((d, i) => {
         return `${d}%`;
       });
     vis.xAxisTop = d3
       .axisTop(vis.xScale)
       .tickSize(0)
+      .tickPadding(10)
       .ticks(5)
       .tickFormat((d, i) => {
         return `${d}%`;

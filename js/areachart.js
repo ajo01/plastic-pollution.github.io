@@ -7,12 +7,12 @@ class AreaChart {
     this.config = {
       parentElement: _config.parentElement,
       containerWidth: 300,
-      containerHeight: 2000,
+      containerHeight: 2400,
       margin: {
-        top: 50,
-        right: 50,
+        top: 100,
+        right: 80,
         bottom: 50,
-        left: 50,
+        left: 80,
       },
     };
     this.data = data;
@@ -63,10 +63,9 @@ class AreaChart {
       .attr("y2", vis.height);
 
     vis.chart
-
       .append("text")
       .attr("x", 0)
-      .attr("y", -10)
+      .attr("y", -50)
       .text("GDP per capita ($)")
       .style("text-anchor", "middle")
       .style("font-size", "12px");
@@ -108,7 +107,7 @@ class AreaChart {
       .join("circle")
       .attr("class", (d) => `point ${colorClass(d.Region)}`)
       .attr("cx", 0)
-      .attr("cy", (d) => vis.yScale(d.Country))
+      .attr("cy", (d) => vis.yScale(d.Country) + vis.yScale.bandwidth() / 2)
       .attr("r", (d) => vis.radiusScale(d["2015"]));
   }
 }
