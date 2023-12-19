@@ -27,3 +27,7 @@ d3.csv("data/output.csv").then((data) => {
   // render chart
   area.updateVis();
 });
+
+function numberWithCommas(x) {
+  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
