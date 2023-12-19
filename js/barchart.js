@@ -6,7 +6,7 @@ class BarChart {
   constructor(_config, data) {
     this.config = {
       parentElement: _config.parentElement,
-      containerWidth: 1100,
+      containerWidth: 1150,
       containerHeight: 2400,
       margin: {
         top: 150,
