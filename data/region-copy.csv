@@ -1,106 +1,123 @@
-Country,Inadequately_Managed,Plastic_Waste,2015,Region
-Albania,45,"174,392",11.591,Europe
-Angola,71,"235,589",102.011,Africa
-Argentina,12,"3,000,178",578.705,South America
-Australia,0,"1,902,591","1,240.80",Oceania
-Bahrain,10,"97,743",30.914,Asia
-Bangladesh,87,"2,422,832",202.333,Asia
-Barbados,4,"157,110",4.451,South America
-Belgium,0,"375,730",458.651,Europe
-Belize,29,"34,568",1.763,South America
-Benin,83,"138,896",7.701,Africa
-Bosnia and Herzegovina,40,"83,972",15.568,Europe
-Brazil,9,"12,271,559","1,799.61",South America
-Bulgaria,31,"153,372",47.167,Europe
-Cambodia,87,"91,405",17.714,Asia
-Cameroon,81,"91,022",28.524,Africa
-Canada,0,"1,090,326","1,572.78",North America
-Cape Verde,74,"33,815",0,Africa
-Chile,7,"664,805",240.041,South America
-China,74,"31,665,388","11,384.76",Asia
-Comoros,83,"187,329",0.589,Africa
-Costa Rica,16,"638,965",51.618,South America
-Cyprus,0,"207,924",19.383,Asia
-Denmark,0,"245,324",291.043,Europe
-Djibouti,73,"63,608",1.743,Africa
-Dominica,19,"10,393",0.538,South America
-Ecuador,30,"936,551",98.925,South America
-Egypt,67,"3,858,944",0,Africa
-El Salvador,33,"938,114",25.652,South America
-Equatorial Guinea,30,"50,419",10.025,Africa
-Eritrea,77,"56,663",4.256,Africa
-Estonia,9,"154,238",22.934,Europe
-Fiji,78,"168,430",4.526,Asia
-Finland,0,"682,836",230.685,Europe
-France,0,"3,302,562","2,422.65",Europe
-Gabon,34,"46,372",13.8,Africa
-Georgia,51,"75,049",13.753,Asia
-Germany,0,"4,279,290","3,371.00",Europe
-Greece,0,"1,949,146",192.98,Europe
-Grenada,18,"31,128",0.957,South America
-Guatemala,36,"667,491",63.218,South America
-Guinea,84,"59,296",6.733,Africa
-Guinea-Bissau,83,"64,875",1.035,Africa
-Guyana,36,"299,542",3.203,South America
-Haiti,47,"819,435",8.797,South America
-Honduras,40,"624,191",19.941,South America
-Iceland,0,"81,964",16.738,Europe
-India,85,"1,880,559","2,182.58",Asia
-Indonesia,81,"10,660,505",872.615,Asia
-Ireland,0,"1,604,106",227.498,Europe
-Israel,1,"1,974,896",298.866,Asia
-Italy,0,"4,487,743","1,819.05",Europe
-Jamaica,27,"96,209",13.823,South America
-Japan,0,"19,605,620","4,116.24",Asia
-Kenya,83,"73,299",63.121,Africa
-Kiribati,84,"9,666",0.164,Oceania
-Kuwait,0,"1,567,770",123.228,Asia
-Latvia,14,"176,267",27.822,Europe
-Lebanon,34,"365,003",54.395,Asia
-Liberia,84,"179,810",2.015,Africa
-Libya,23,"580,788",29.721,Africa
-Lithuania,14,"58,350",41.776,Europe
-Madagascar,84,"110,174",9.514,Africa
-Malaysia,55,"4,505,717",313.479,Asia
-Maldives,66,"126,077",3.031,Asia
-Malta,6,"86,085",9.19,Europe
-Mauritania,82,"44,995",4.677,Africa
-Mauritius,51,"287,425",11.567,Africa
-Mexico,12,"1,951,785","1,161.48",North America
-Morocco,66,"1,250,519",103.075,Africa
-Mozambique,84,"146,655",16.985,Africa
-Netherlands,0,"3,794,520",750.782,Europe
-New Zealand,0,"1,272,006",170.59,Oceania
-Nicaragua,45,"496,104",12.321,South America
-Norway,0,"1,151,086",397.59,Europe
-Oman,4,"217,286",60.179,Asia
-Panama,18,"469,866",47.473,South America
-Papua New Guinea,86,"281,084",17.995,Asia
-Philippines,81,"6,237,653",299.314,Asia
-Poland,12,"315,380",481.235,Europe
-Portugal,0,"2,246,907",197.51,Europe
-Qatar,0,"103,786",192.077,Asia
-Romania,26,"35,952",174.922,Europe
-Russia,16,"1,201,651","1,235.86",Europe
-Samoa,80,"17,190",0.867,Oceania
-Saudi Arabia,8,"558,246",632.073,Asia
-Seychelles,37,"32,535",1.375,Africa
-Sierra Leone,84,"116,275",4.266,Africa
-Singapore,0,"866,849",293.959,Asia
-Slovenia,1,"48,670",42.736,Europe
-South Africa,54,"3,082,909",317.285,Africa
-Spain,0,"6,281,173","1,221.39",Europe
-Sri Lanka,82,"5,163,689",79.524,Asia
-Sudan,80,"76,987",84.331,Africa
-Suriname,15,"65,376",5.05,South America
-Sweden,0,"294,575",483.724,Europe
-Tanzania,84,"155,646",46.192,Africa
-Togo,84,"113,404",4.152,Africa
-Tonga,78,"22,708",0.443,Oceania
-Trinidad and Tobago,3,"4,880,578",27.668,South America
-Turkey,16,"7,200,576",722.219,Europe
-Ukraine,49,"696,983",90.138,Europe
-United Arab Emirates,0,"400,371",339.085,Asia
-United Kingdom,0,"9,253,293","2,864.90",Europe
-United States,0,"37,729,383","17,968.20",North America
-Vanuatu,81,"73,933",0.771,Oceania
+Country,Inadequately_Managed,Plastic_Waste,GDP,Region
+Albania,45,"174,392",10751.421,Europe
+Angola,71,"235,589",7691.1313,Africa
+Argentina,12,"3,000,178",23521.27,South America
+Aruba,1,"34,609",33639.395,South America
+Australia,0,"1,902,591",44965.395,Oceania
+Bahamas,1,"132,492",34688.094,North America
+Bahrain,10,"97,743",45600.066,Asia
+Bangladesh,87,"2,422,832",3395.3647,Asia
+Barbados,4,"157,110",16019.508,South America
+Belgium,0,"375,730",47972.56,Europe
+Belize,29,"34,568",8988.865,South America
+Benin,83,"138,896",2634.1348,Africa
+Bermuda,0,"16,805",88399.914,South America
+Bosnia and Herzegovina,40,"83,972",10637.086,Europe
+Brazil,9,"12,271,559",14824.741,South America
+Brunei,1,"9,236",66484.24,Asia
+Bulgaria,31,"153,372",18163.873,Europe
+Cambodia,87,"91,405",2706.9917,Asia
+Cameroon,81,"91,022",3298.6245,Africa
+Canada,0,"1,090,326",44861.523,North America
+Cape Verde,74,"33,815",5860.4985,Africa
+Cayman Islands,0,"13,015",70095.9,South America
+Chile,7,"664,805",21225.104,South America
+China,74,"31,665,388",8884.588,Asia
+Comoros,83,"187,329",3025.5173,Africa
+Costa Rica,16,"638,965",16667.016,South America
+Curacao,0,"36,083",27527.49,South America
+Cyprus,0,"207,924",38405.41,Asia
+Denmark,0,"245,324",50825.414,Europe
+Dominica,19,"10,393",12335.11,South America
+East Timor,81,"68,416",2908.328,Asia
+Ecuador,30,"936,551",10355.822,South America
+Egypt,67,"3,858,944",9807.836,Africa
+El Salvador,33,"938,114",7412.978,South America
+Equatorial Guinea,30,"50,419",29944.262,Africa
+Estonia,9,"154,238",26015.746,Europe
+Fiji,78,"168,430",10019.412,Asia
+Finland,0,"682,836",45874.66,Europe
+France,0,"3,302,562",42145.684,Europe
+Gabon,34,"46,372",13682.848,Africa
+Georgia,51,"75,049",9736.732,Asia
+Germany,0,"4,279,290",46999.24,Europe
+Greece,0,"1,949,146",33693.21,Europe
+Grenada,18,"31,128",12493.885,South America
+Guatemala,36,"667,491",7335.989,South America
+Guinea,84,"59,296",1856.4902,Africa
+Guinea-Bissau,83,"64,875",1697.4956,Africa
+Guyana,36,"299,542",9831.81,South America
+Haiti,47,"819,435",2932.279,South America
+Honduras,40,"624,191",4790.1094,South America
+Hong Kong,1,"3,006,548",51359.81,Asia
+Iceland,0,"81,964",47457.62,Europe
+India,85,"1,880,559",4213.363,Asia
+Indonesia,81,"10,660,505",8212.635,Asia
+Iraq,63,"65,396",8178.305,Asia
+Ireland,0,"1,604,106",53500.914,Europe
+Israel,1,"1,974,896",34065.844,Asia
+Italy,0,"4,487,743",42664.355,Europe
+Jamaica,27,"96,209",9700.027,South America
+Japan,0,"19,605,620",38069.957,Asia
+Kenya,83,"73,299",3735.793,Africa
+Kiribati,84,"9,666",1819.2013,Oceania
+Kuwait,0,"1,567,770",59780.03,Asia
+Latvia,14,"176,267",21173.402,Europe
+Lebanon,34,"365,003",19239.564,Asia
+Liberia,84,"179,810",1418.6758,Africa
+Libya,23,"580,788",31394.162,Africa
+Lithuania,14,"58,350",23942.76,Europe
+Macao,0,"94,593",114042.49,Asia
+Madagascar,84,"110,174",1511.9867,Africa
+Malaysia,55,"4,505,717",20171.88,Asia
+Maldives,66,"126,077",16492.531,Asia
+Malta,6,"86,085",32916.684,Europe
+Marshall Islands,77,"11,118",3767.676,Oceania
+Mauritania,82,"44,995",4773.7524,Africa
+Mauritius,51,"287,425",17311.625,Africa
+Mexico,12,"1,951,785",18036.717,North America
+Montenegro,30,"37,332",16767.357,Europe
+Morocco,66,"1,250,519",5841.8784,Africa
+Mozambique,84,"146,655",1047.5914,Africa
+Nauru,67,"2,192",6536.3325,Nauru
+Netherlands,0,"3,794,520",52032.99,Europe
+New Zealand,0,"1,272,006",37583.113,Oceania
+Nicaragua,45,"496,104",4586.874,South America
+Norway,0,"1,151,086",61353.477,Europe
+Oman,4,"217,286",40819.938,Asia
+Palau,56,"3,362",14744.528,Oceania
+Panama,18,"469,866",21455.684,South America
+Papua New Guinea,86,"281,084",3283.715,Asia
+Philippines,81,"6,237,653",5876.478,Asia
+Poland,12,"315,380",23692.91,Europe
+Portugal,0,"2,246,907",31798.154,Europe
+Puerto Rico,2,"1,066,499",32960.7,South America
+Qatar,0,"103,786",103902.516,Asia
+Romania,26,"35,952",20419.188,Europe
+Russia,16,"1,201,651",23961.22,Europe
+Saint Kitts and Nevis,6,"23,512",24572.832,Oceania
+Saint Lucia,20,"84,849",14448.265,Oceania
+Saint Vincent and the Grenadines,21,"26,451",11606.397,Oceania
+Samoa,80,"17,190",5808.3037,Oceania
+Saudi Arabia,8,"558,246",41056.547,Asia
+Seychelles,37,"32,535",21322.54,Africa
+Sierra Leone,84,"116,275",1401.5741,Africa
+Singapore,0,"866,849",78115.21,Asia
+Slovenia,1,"48,670",33350.613,Europe
+South Africa,54,"3,082,909",13469.361,Africa
+Spain,0,"6,281,173",37298.47,Europe
+Sri Lanka,82,"5,163,689",9440.672,Asia
+Sudan,80,"76,987",4745.2974,Africa
+Suriname,15,"65,376",18255.625,South America
+Sweden,0,"294,575",47791.37,Europe
+Tanzania,84,"155,646",1972.9811,Africa
+Togo,84,"113,404",1588.3982,Africa
+Tonga,78,"22,708",5002.6323,Oceania
+Trinidad and Tobago,3,"4,880,578",27329.424,South America
+Turkey,16,"7,200,576",19790.068,Europe
+Tuvalu,73,"1,658",3334.6072,Oceania
+Ukraine,49,"696,983",12221.44,Europe
+United Arab Emirates,0,"400,371",54664.613,Asia
+United Kingdom,0,"9,253,293",42270.434,Europe
+United States,0,"37,729,383",54516.855,North America
+Vanuatu,81,"73,933",2972.3171,Oceania
