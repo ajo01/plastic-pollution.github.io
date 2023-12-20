@@ -26,6 +26,14 @@ d3.csv("data/output.csv").then((data) => {
   );
   // render chart
   area.updateVis();
+
+  sankey = new Sankey(
+    {
+      parentElement: "#sankey",
+    },
+    data
+  );
+  sankey.updateVis();
 });
 
 function numberWithCommas(x) {
