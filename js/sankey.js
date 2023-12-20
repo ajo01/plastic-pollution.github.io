@@ -88,7 +88,7 @@ class Sankey {
     });
 
     // Draw links
-    vis.chart
+    vis.linkPath = vis.chart
       .selectAll(".link")
       .data(links)
       .enter()
@@ -101,8 +101,24 @@ class Sankey {
       .style("stroke", "#aaa")
       .style("fill", "none");
 
+    vis.linkPath
+      .on("mouseover", (event, d) => {
+        d3
+          .select("#tooltip")
+          .style("display", "block")
+          .style("left", event.pageX + vis.config.tooltipPadding + "px")
+          .style("top", event.pageY + vis.config.tooltipPadding + "px").html(`
+          <div>${d.source.name}</div>
+          <div>${d.target.name}</div>
+       
+      `);
+      })
+      .on("mouseleave", () => {
+        d3.select("#tooltip").style("display", "none");
+      });
+
     // Draw nodes
-    vis.chart
+    vis.nodeRect = vis.chart
       .selectAll(".node")
       .data(nodes)
       .enter()
