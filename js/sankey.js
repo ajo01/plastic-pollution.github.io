@@ -1,9 +1,10 @@
 class Sankey {
   /**
    * Class constructor with initial configuration
-   * @param {Object}
+   * @param {Object} _config - Configuration object
+   * @param {Array} data - Data array
    */
-  constructor(_config, data, nodes, links) {
+  constructor(_config, data) {
     this.config = {
       parentElement: _config.parentElement,
       containerWidth: 1100,
@@ -17,14 +18,21 @@ class Sankey {
       tooltipPadding: 15,
     };
     this.data = data;
-    this.nodes = nodes;
-    this.links = links;
+    this.nodes = [];
+    this.links = [];
     this.initVis();
   }
+
   initVis() {
     let vis = this;
 
-    vis.svg = d3.select(vis.config.parentElement).append("svg");
+    // Set up SVG and chart dimensions
+    vis.svg = d3
+      .select(vis.config.parentElement)
+      .append("svg")
+      .attr("width", vis.config.containerWidth)
+      .attr("height", vis.config.containerHeight);
+
     vis.chart = vis.svg
       .append("g")
       .attr(
@@ -35,87 +43,90 @@ class Sankey {
     vis.data = vis.data.sort(function (a, b) {
       return b["Plastic_Waste"] - a["Plastic_Waste"];
     });
-  }
 
-  updateVis() {
-    let vis = this;
-    vis.graph = { nodes: [], links: [] };
-
+    // Derive nodes and links from the data
     vis.data.forEach(function (d) {
-      vis.graph.nodes.push({ name: d.Region });
-      vis.graph.nodes.push({ name: d.Country });
-      vis.graph.links.push({
+      vis.nodes.push({ name: d.Region });
+      vis.nodes.push({ name: d.Country });
+      vis.links.push({
         source: d.Region,
         target: d.Country,
         value: d.Plastic_Waste,
       });
     });
 
-    console.log("vis.graph.nodes", vis.graph.nodes);
+    vis.updateVis();
+  }
 
-    vis.graph.links.forEach(function (d, i) {
-      vis.graph.links[i].source = vis.graph.nodes.indexOf(
-        vis.graph.links[i].source
-      );
-      vis.graph.links[i].target = vis.graph.nodes.indexOf(
-        vis.graph.links[i].target
-      );
-    });
+  updateVis() {
+    let vis = this;
 
-    console.log("links", vis.graph.links);
-
-    vis.graph.nodes.forEach(function (d, i) {
-      vis.graph.nodes[i] = { name: d.name }; // Use d.name to access the name property
-    });
-
-    console.log("vis.graph.nodes", vis.graph.nodes);
-
-    const sankey = d3
+    // Create the Sankey layout
+    let sankey = d3
       .sankey()
-      .nodeWidth(36)
-      .nodePadding(40)
-      .size([vis.width, vis.height]);
+      .nodeId(function (d) {
+        return d.name;
+      })
+      .nodeWidth(15)
+      .nodePadding(10)
+      .extent([
+        [0, 0],
+        [
+          vis.config.containerWidth -
+            vis.config.margin.left -
+            vis.config.margin.right,
+          vis.config.containerHeight -
+            vis.config.margin.top -
+            vis.config.margin.bottom,
+        ],
+      ]);
 
-    // const sankey = d3
-    //   .sankey()
-    //   .nodeId(function (d) {
-    //     return d.name;
-    //   })
-    //   .nodeWidth(15)
-    //   .nodePadding(10)
-    //   .extent([
-    //     [vis.config.margin.left, vis.config.margin.top],
-    //     [vis.width, vis.height],
-    //   ]);
-    //    const { nodes, links } = sankey({ nodes: vis.graph.nodes, links: vis.graph.links });
+    // Compute the layout
+    let { nodes, links } = sankey({
+      nodes: vis.nodes.map((d) => Object.assign({}, d)),
+      links: vis.links.map((d) => Object.assign({}, d)),
+    });
 
-    sankey.nodes(vis.graph.nodes).links(vis.graph.links);
+    // Draw links
+    vis.chart
+      .selectAll(".link")
+      .data(links)
+      .enter()
+      .append("path")
+      .attr("class", "link")
+      .attr("d", d3.sankeyLinkHorizontal())
+      .style("stroke-width", function (d) {
+        return Math.max(1, d.width);
+      })
+      .style("stroke", "#aaa")
+      .style("fill", "none");
+
+    // Draw nodes
+    vis.chart
+      .selectAll(".node")
+      .data(nodes)
+      .enter()
+      .append("rect")
+      .attr("class", "node")
+      .attr("x", function (d) {
+        return d.x0;
+      })
+      .attr("y", function (d) {
+        return d.y0;
+      })
+      .attr("height", function (d) {
+        return d.y1 - d.y0;
+      })
+      .attr("width", function (d) {
+        return d.x1 - d.x0;
+      })
+      .style("fill", "steelblue")
+      .style("opacity", 0.7);
 
     vis.renderVis();
   }
 
   renderVis() {
-    let vis = this;
-
-    const nodes = vis.chart
-      .selectAll(".node")
-      .data(vis.graph.nodes, (d) => d.id);
-
-    const nodesEnter = nodes.enter().append("g").attr("class", "node");
-
-    nodes
-      .merge(nodesEnter)
-      .selectAll("rect")
-      .data((d) => [d])
-      .join("rect")
-      .attr("x", (d) => 20)
-      .attr("y", (d) => 0)
-      .attr("height", (d) => 200)
-      .attr("width", (d) => 200)
-      .attr("stroke", "black")
-      .attr("fill", "white")
-      .merge(nodes);
-
-    nodes.exit().remove();
+    // You can add any additional rendering logic or interactions here
   }
 }
