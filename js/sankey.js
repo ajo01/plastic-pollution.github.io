@@ -39,32 +39,36 @@ class Sankey {
 
   updateVis() {
     let vis = this;
-    const graph = { nodes: [], links: [] };
+    vis.graph = { nodes: [], links: [] };
 
     vis.data.forEach(function (d) {
-      graph.nodes.push({ name: d.Region });
-      graph.nodes.push({ name: d.Country });
-      graph.links.push({
+      vis.graph.nodes.push({ name: d.Region });
+      vis.graph.nodes.push({ name: d.Country });
+      vis.graph.links.push({
         source: d.Region,
         target: d.Country,
         value: d.Plastic_Waste,
       });
     });
 
-    console.log("graph.nodes", graph.nodes);
+    console.log("vis.graph.nodes", vis.graph.nodes);
 
-    graph.links.forEach(function (d, i) {
-      graph.links[i].source = graph.nodes.indexOf(graph.links[i].source);
-      graph.links[i].target = graph.nodes.indexOf(graph.links[i].target);
+    vis.graph.links.forEach(function (d, i) {
+      vis.graph.links[i].source = vis.graph.nodes.indexOf(
+        vis.graph.links[i].source
+      );
+      vis.graph.links[i].target = vis.graph.nodes.indexOf(
+        vis.graph.links[i].target
+      );
     });
 
-    console.log("links", graph.links);
+    console.log("links", vis.graph.links);
 
-    graph.nodes.forEach(function (d, i) {
-      graph.nodes[i] = { name: d.name }; // Use d.name to access the name property
+    vis.graph.nodes.forEach(function (d, i) {
+      vis.graph.nodes[i] = { name: d.name }; // Use d.name to access the name property
     });
 
-    console.log("graph.nodes", graph.nodes);
+    console.log("vis.graph.nodes", vis.graph.nodes);
 
     const sankey = d3
       .sankey()
@@ -83,14 +87,35 @@ class Sankey {
     //     [vis.config.margin.left, vis.config.margin.top],
     //     [vis.width, vis.height],
     //   ]);
-    //    const { nodes, links } = sankey({ nodes: graph.nodes, links: graph.links });
+    //    const { nodes, links } = sankey({ nodes: vis.graph.nodes, links: vis.graph.links });
 
-    sankey.nodes(graph.nodes).links(graph.links);
+    sankey.nodes(vis.graph.nodes).links(vis.graph.links);
 
     vis.renderVis();
   }
 
   renderVis() {
     let vis = this;
+
+    const nodes = vis.chart
+      .selectAll(".node")
+      .data(vis.graph.nodes, (d) => d.id);
+
+    const nodesEnter = nodes.enter().append("g").attr("class", "node");
+
+    nodes
+      .merge(nodesEnter)
+      .selectAll("rect")
+      .data((d) => [d])
+      .join("rect")
+      .attr("x", (d) => 20)
+      .attr("y", (d) => 0)
+      .attr("height", (d) => 200)
+      .attr("width", (d) => 200)
+      .attr("stroke", "black")
+      .attr("fill", "white")
+      .merge(nodes);
+
+    nodes.exit().remove();
   }
 }
