@@ -113,7 +113,8 @@ class Sankey {
           return 0.3;
         }
         return 0.8;
-      });
+      })
+      .style("mix-blend-mode", "hard-light");
 
     vis.linkPath
       .on("mouseover", (event, d) => {
