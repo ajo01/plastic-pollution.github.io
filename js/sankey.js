@@ -1,3 +1,5 @@
+const minHeight = 1;
+
 class Sankey {
   /**
    * Class constructor with initial configuration
@@ -72,7 +74,7 @@ class Sankey {
       .nodeSort((a, b) => {
         return b["Plastic_Waste"] - a["Plastic_Waste"];
       })
-      .nodeWidth(15)
+      .nodeWidth(3)
       .nodePadding(10)
       .extent([
         [vis.config.margin.left, vis.config.margin.top],
@@ -105,8 +107,14 @@ class Sankey {
         return `link ${colorClass(d.source.name)}`;
       })
       .attr("d", d3.sankeyLinkHorizontal())
-      .style("stroke-width", ({ width }) => Math.max(3, width))
-      .style("fill", "none");
+      .style("stroke-width", ({ width }) => Math.max(minHeight, width))
+      .style("fill", "none")
+      .style("opacity", ({ width }) => {
+        if (width < 4) {
+          return 0.3;
+        }
+        return 0.8;
+      });
 
     vis.linkPath
       .on("mouseover", (event, d) => {
@@ -145,7 +153,7 @@ class Sankey {
       .attr("width", function (d) {
         return d.x1 - d.x0;
       })
-      .style("fill", "steelblue")
-      .style("opacity", 0.7);
+      .style("fill", "white")
+      .style("opacity", 0.8);
   }
 }
