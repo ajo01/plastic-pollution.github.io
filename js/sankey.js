@@ -10,11 +10,11 @@ class Sankey {
     this.config = {
       parentElement: _config.parentElement,
       containerWidth: 900,
-      containerHeight: 3000,
+      containerHeight: 3150,
       margin: {
         top: 150,
         right: 0,
-        bottom: 100,
+        bottom: 150,
         left: 20,
       },
       tooltipPadding: 15,

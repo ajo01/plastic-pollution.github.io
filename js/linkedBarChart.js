@@ -45,57 +45,59 @@ class LinkedBarChart {
       .attr("id", "bar-chart");
 
     // create chart
-    vis.chart = vis.svg.append("g");
-    //   .attr(
-    //     "transform",
-    //     `translate(${vis.config.margin.left},${vis.config.margin.top})`
-    //   );
+    vis.chart = vis.svg
+      .append("g")
+      .attr(
+        "transform",
+        `translate(${vis.config.margin.left},${vis.config.margin.top})`
+      );
 
-    vis.xScale = d3.scaleLinear().range([50, vis.width]);
+    vis.xScale = d3.scaleLinear().range([0, vis.width]);
+    vis.yScale = d3.scaleBand().range([0, vis.height]).padding(0.2);
 
-    // vis.yAxis = d3
-    //   .axisLeft(vis.yScale)
-    //   .ticks(100)
-    //   .tickSize(vis.width)
-    //   .tickPadding(10);
-    // vis.xAxis = d3
-    //   .axisBottom(vis.xScale)
-    //   .tickSize(vis.height)
-    //   .ticks(5)
-    //   .tickPadding(10)
-    //   .tickFormat((d, i) => {
-    //     return `${d}%`;
-    //   });
-    // vis.xAxisTop = d3
-    //   .axisTop(vis.xScale)
-    //   .tickSize(0)
-    //   .tickPadding(10)
-    //   .ticks(5)
-    //   .tickFormat((d, i) => {
-    //     return `${d}%`;
-    //   });
+    vis.yAxis = d3
+      .axisLeft(vis.yScale)
+      .ticks(100)
+      .tickSize(vis.width)
+      .tickPadding(10);
+    vis.xAxis = d3
+      .axisBottom(vis.xScale)
+      .tickSize(vis.height)
+      .ticks(5)
+      .tickPadding(10)
+      .tickFormat((d, i) => {
+        return `${d}%`;
+      });
+    vis.xAxisTop = d3
+      .axisTop(vis.xScale)
+      .tickSize(0)
+      .tickPadding(10)
+      .ticks(5)
+      .tickFormat((d, i) => {
+        return `${d}%`;
+      });
 
     // // append x and y axis element to chart
-    // vis.xAxisG = vis.chart
-    //   .append("g")
-    //   .attr("transform", `translate(0,0)`)
-    //   .attr("class", "bar-x-axis");
-    // vis.xAxisTopG = vis.chart
-    //   .append("g")
-    //   .attr("transform", `translate(0,0)`)
-    //   .attr("class", "bar-x-axis");
-    // vis.yAxisG = vis.chart
-    //   .append("g")
-    //   .attr("transform", `translate(${vis.width},0)`)
-    //   .attr("class", "bar-y-axis");
+    vis.xAxisG = vis.chart
+      .append("g")
+      .attr("transform", `translate(0,0)`)
+      .attr("class", "bar-x-axis");
+    vis.xAxisTopG = vis.chart
+      .append("g")
+      .attr("transform", `translate(0,0)`)
+      .attr("class", "bar-x-axis");
+    vis.yAxisG = vis.chart
+      .append("g")
+      .attr("transform", `translate(${vis.width},0)`)
+      .attr("class", "bar-y-axis");
 
-    // vis.chart
-    //   .append("text")
-    //   .attr("x", vis.width / 2)
-    //   .attr("y", -70)
-    //   .text("Share of plastic inadequately managed (%)")
-    //   .style("text-anchor", "middle")
-    //   .style("font-size", "12px");
+    vis.chart
+      .append("text")
+      .attr("x", vis.width / 2)
+      .attr("y", -70)
+      .text("Share of plastic inadequately managed (%)")
+      .style("text-anchor", "middle")
+      .style("font-size", "12px");
 
     vis.nodeInfo = nodeInfo.sort(function (a, b) {
       return b["index"] - a["index"];
@@ -133,22 +135,9 @@ class LinkedBarChart {
     };
 
     const getYPos = (i) => {
-      return vis.config.containerHeight - 150 - vis.nodeInfo[i].y1;
-
-      //   const y =
-      //     vis.config.containerHeight -
-      //     vis.config.margin.top -
-      //     117 -
-      //     vis.nodeInfo[i].y0 +
-      //     20;
-      //   console.log(
-      //     "vis.nodeInfo[i].y0",
-      //     vis.nodeInfo[i].y0,
-      //     y,
-      //     i,
-      //     vis.data[i].Country
-      //   );
-      //   return y;
+      return (
+        vis.config.containerHeight - vis.config.margin.top - vis.nodeInfo[i].y1
+      );
     };
 
     const getHeight = (i) =>
@@ -185,9 +174,12 @@ class LinkedBarChart {
               .style("left", event.pageX + vis.config.tooltipPadding + "px")
               .style("top", event.pageY + vis.config.tooltipPadding + "px")
               .html(`
-                <div>${d.Country}</div>
-              <div class="tooltip-cost">Rank ${i + 1}/105</div>
-              <div class="tooltip-cost">${vis.nodeInfo[i].y0}}</div>
+                <div>${d.Country}</div> <div>${numberWithCommas(
+              Math.round(d.Plastic_Waste / 100)
+            )} tonnes of plastic waste generated / day</div>
+              <div class="tooltip-cost">Rank ${
+                i + 1
+              }/105 in plastic pollution produced</div>
             `);
           })
           .on("mouseleave", () => {
@@ -197,8 +189,8 @@ class LinkedBarChart {
     handleTooltip(vis.barShadows);
     handleTooltip(vis.bar);
 
-    // vis.xAxisG.call(vis.xAxis);
-    // vis.xAxisTopG.call(vis.xAxisTop);
-    // vis.yAxisG.call(vis.yAxis);
+    vis.xAxisG.call(vis.xAxis);
+    vis.xAxisTopG.call(vis.xAxisTop);
+    vis.yAxisG.call(vis.yAxis);
   }
 }
