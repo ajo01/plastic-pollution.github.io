@@ -70,7 +70,7 @@ class Sankey {
         return d.name;
       })
       .nodeSort((a, b) => {
-        return a["Plastic_Waste"] - b["Plastic_Waste"];
+        return b["Plastic_Waste"] - a["Plastic_Waste"];
       })
       .nodeWidth(15)
       .nodePadding(10)
@@ -105,9 +105,7 @@ class Sankey {
         return `link ${colorClass(d.source.name)}`;
       })
       .attr("d", d3.sankeyLinkHorizontal())
-      .style("stroke-width", function (d) {
-        return 3;
-      })
+      .style("stroke-width", ({ width }) => Math.max(3, width))
       .style("fill", "none");
 
     vis.linkPath
@@ -141,7 +139,7 @@ class Sankey {
         return d.y0;
       })
       .attr("height", function (d) {
-        console.log("d.y1 - d.y0", d.y1 - d.y0);
+        // console.log("d.y1 - d.y0", d.y1 - d.y0);
         return d.y1 - d.y0;
       })
       .attr("width", function (d) {
