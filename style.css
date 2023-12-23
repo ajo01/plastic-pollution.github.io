@@ -17,7 +17,8 @@ body {
   transform: scale(1, -1);
 }
 
-.node-label {
+.node-label,
+.node-label-narses {
   transform: scale(1, -1);
 }
 

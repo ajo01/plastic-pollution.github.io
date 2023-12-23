@@ -181,8 +181,27 @@ class Sankey {
       })
       .attr("x", 860)
       .attr("y", (d) => {
-        return -(d.y0 + d.y1) / 2;
+        return -(d.y0 + d.y1) / 2 + 4;
       })
       .attr("text-anchor", "end");
+
+    const positions = [
+      { position: -2680, region: "North America" },
+      { position: -2460, region: "asia" },
+      { position: -2265, region: "south america" },
+      { position: -2130, region: "europe" },
+      { position: -2040, region: "africa" },
+      { position: -2005, region: "oceania" },
+    ];
+
+    vis.nodesLabelsRegion = vis.chart
+      .selectAll(".node-label-narses")
+      .data(positions)
+      .enter()
+      .append("text")
+      .attr("class", "node-label-narses")
+      .text((d) => d.region)
+      .attr("x", 40)
+      .attr("y", (d) => d.position);
   }
 }
