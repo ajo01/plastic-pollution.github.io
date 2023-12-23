@@ -153,7 +153,7 @@ class LinkedBarChart {
       .attr("y", (d, i) => getYPos(i))
       .attr("width", vis.width)
       .attr("height", (d, i) => getHeight(i))
-      .style("fill-opacity", 0.3);
+      .style("fill-opacity", 0.15);
 
     vis.bar = vis.chart
       .selectAll(".bar")

@@ -112,7 +112,7 @@ class Sankey {
         if (width < 4) {
           return 0.3;
         }
-        return 0.8;
+        return 0.9;
       })
       .style("mix-blend-mode", "hard-light");
 
