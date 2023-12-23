@@ -9,7 +9,7 @@ class Sankey {
   constructor(_config, data) {
     this.config = {
       parentElement: _config.parentElement,
-      containerWidth: 900,
+      containerWidth: 850,
       containerHeight: 3150,
       margin: {
         top: 150,
@@ -113,7 +113,8 @@ class Sankey {
           return 0.3;
         }
         return 0.8;
-      });
+      })
+      .style("mix-blend-mode", "hard-light");
 
     vis.linkPath
       .on("mouseover", (event, d) => {
@@ -180,7 +181,7 @@ class Sankey {
           return d.name;
         }
       })
-      .attr("x", 860)
+      .attr("x", vis.config.containerWidth - 40)
       .attr("y", (d) => {
         return -(d.y0 + d.y1) / 2 + 4;
       })

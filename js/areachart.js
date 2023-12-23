@@ -12,7 +12,7 @@ class AreaChart {
         top: 150,
         right: 0,
         bottom: 100,
-        left: 80,
+        left: 70,
       },
       tooltipPadding: 10,
     };
@@ -78,6 +78,18 @@ class AreaChart {
 
     vis.yScale.domain(vis.data.map((d) => d.Country));
     vis.radiusScale.domain([0, d3.max(vis.data, (d) => d.GDP)]);
+
+    // console.log("nodeInfo", nodeInfo);
+    // vis.nodeInfo = nodeInfo.sort(function (a, b) {
+    //   return b["index"] - a["index"];
+    // });
+    // vis.nodeInfo = vis.nodeInfo.filter((n) => !n.isRegion);
+
+    vis.getYPos = (i) => {
+      return (
+        vis.config.containerHeight - vis.config.margin.top - vis.nodeInfo[i].y1
+      );
+    };
 
     vis.renderVis();
   }
