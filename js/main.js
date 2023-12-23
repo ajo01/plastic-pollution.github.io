@@ -1,3 +1,5 @@
+var nodeInfo;
+
 d3.csv("data/output.csv").then((data) => {
   // convert strings to numbers
   data.forEach((d) => {
@@ -34,4 +36,12 @@ d3.csv("data/output.csv").then((data) => {
     data
   );
   sankey.updateVis();
+
+  linkedBarChart = new LinkedBarChart(
+    {
+      parentElement: "#linked",
+    },
+    data
+  );
+  linkedBarChart.updateVis();
 });

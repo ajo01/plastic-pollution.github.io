@@ -94,6 +94,8 @@ class Sankey {
       links: vis.links.map((d) => Object.assign({}, d)),
     });
 
+    nodeInfo = nodes;
+
     // Draw links
     vis.linkPath = vis.chart
       .selectAll(".link")
@@ -122,7 +124,7 @@ class Sankey {
           .style("top", event.pageY + vis.config.tooltipPadding + "px").html(`
           <div>${d.source.name}</div>
           <div>${d.target.name}</div>
-          <div>Plastic waste: ${d.target.value / 1000}</div>
+          <div>Plastic waste: ${d.target.value / 1000} tonnes per day</div>
        
       `);
       })
@@ -159,8 +161,7 @@ class Sankey {
           .style("display", "block")
           .style("left", event.pageX + vis.config.tooltipPadding + "px")
           .style("top", event.pageY + vis.config.tooltipPadding + "px").html(`
-          <div>${d.y0}</div>
-          <div>${d.y1}</div>
+          <div>${d.name}</div>
        
       `);
       })
