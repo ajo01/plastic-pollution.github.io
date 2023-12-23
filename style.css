@@ -37,25 +37,31 @@ circle {
   fill-opacity: 0.6;
 }
 
-.point.asia {
+.point.asia,
+.link.asia {
   stroke: var(--purple);
 }
 
-.point.south-america {
+.point.south-america,
+.link.south-america {
   stroke: var(--yellow);
 }
 
-.point.europe {
+.point.europe,
+.link.europe {
   stroke: var(--pink);
 }
 
-.point.north-america {
+.point.north-america,
+.link.north-america {
   stroke: var(--green);
 }
-.point.africa {
+.point.africa,
+.link.africa {
   stroke: var(--blue);
 }
-.point.oceania {
+.point.oceania,
+.link.oceania {
   stroke: var(--turquoise);
 }
 

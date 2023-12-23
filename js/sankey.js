@@ -68,7 +68,7 @@ class Sankey {
         return d.name;
       })
       .nodeWidth(15)
-      .nodePadding(10)
+      .nodePadding(100)
       .extent([
         [0, 0],
         [
@@ -93,12 +93,13 @@ class Sankey {
       .data(links)
       .enter()
       .append("path")
-      .attr("class", "link")
+      .attr("class", (d) => {
+        return `link ${colorClass(d.source.name)}`;
+      })
       .attr("d", d3.sankeyLinkHorizontal())
       .style("stroke-width", function (d) {
         return Math.max(1, d.width);
       })
-      .style("stroke", "#aaa")
       .style("fill", "none");
 
     vis.linkPath
