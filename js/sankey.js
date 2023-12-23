@@ -9,11 +9,11 @@ class Sankey {
   constructor(_config, data) {
     this.config = {
       parentElement: _config.parentElement,
-      containerWidth: 1100,
+      containerWidth: 900,
       containerHeight: 3000,
       margin: {
-        top: 100,
-        right: 50,
+        top: 150,
+        right: 0,
         bottom: 100,
         left: 50,
       },
@@ -75,7 +75,6 @@ class Sankey {
         return b["Plastic_Waste"] - a["Plastic_Waste"];
       })
       .nodeWidth(3)
-      .nodePadding(10)
       .extent([
         [vis.config.margin.left, vis.config.margin.top],
         [
