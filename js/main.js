@@ -1,3 +1,5 @@
+var nodeInfo;
+
 d3.csv("data/output.csv").then((data) => {
   // convert strings to numbers
   data.forEach((d) => {
@@ -30,8 +32,20 @@ d3.csv("data/output.csv").then((data) => {
   );
   // render chart
   area.updateVis();
-});
 
-function numberWithCommas(x) {
-  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-}
+  sankey = new Sankey(
+    {
+      parentElement: "#sankey",
+    },
+    data
+  );
+  sankey.updateVis();
+
+  linkedBarChart = new LinkedBarChart(
+    {
+      parentElement: "#linked",
+    },
+    data
+  );
+  linkedBarChart.updateVis();
+});

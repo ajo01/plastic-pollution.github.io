@@ -6,8 +6,8 @@ class AreaChart {
   constructor(_config, data) {
     this.config = {
       parentElement: _config.parentElement,
-      containerWidth: 150,
-      containerHeight: 2400,
+      containerWidth: 300,
+      containerHeight: 3000,
       margin: {
         top: 150,
         right: 0,
