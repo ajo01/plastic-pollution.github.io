@@ -10,7 +10,7 @@ class AreaChart {
       containerHeight: 3000,
       margin: {
         top: 150,
-        right: 80,
+        right: 0,
         bottom: 100,
         left: 80,
       },

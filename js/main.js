@@ -8,6 +8,10 @@ d3.csv("data/output.csv").then((data) => {
     // Remove commas and then convert to a number
     d.Plastic_Waste = +d.Plastic_Waste.replace(/,/g, "");
     d.Inadequately_Managed = +d.Inadequately_Managed.replace(/,/g, "");
+
+    if (d.Country == "Saint Vincent and the Grenadines") {
+      d.Country = "St Vincent & the Grenadines";
+    }
   });
 
   // // initialize chart
