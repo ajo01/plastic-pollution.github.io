@@ -187,10 +187,10 @@ class Sankey {
       .attr("text-anchor", "end");
 
     const positions = [
-      { position: -2680, region: "North America" },
-      { position: -2460, region: "asia" },
-      { position: -2265, region: "south america" },
-      { position: -2130, region: "europe" },
+      { position: -2770, region: "North America" },
+      { position: -2510, region: "asia" },
+      { position: -2300, region: "south america" },
+      { position: -2160, region: "europe" },
       { position: -2040, region: "africa" },
       { position: -2005, region: "oceania" },
     ];

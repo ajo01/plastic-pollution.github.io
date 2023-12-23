@@ -66,6 +66,7 @@ class LinkedBarChart {
       .ticks(5)
       .tickPadding(10)
       .tickFormat((d, i) => {
+        if (i === 0) return `-0`;
         return `${d}%`;
       });
     vis.xAxisTop = d3
@@ -74,6 +75,7 @@ class LinkedBarChart {
       .tickPadding(10)
       .ticks(5)
       .tickFormat((d, i) => {
+        if (i === 0) return `-0`;
         return `${d}%`;
       });
 
@@ -103,7 +105,6 @@ class LinkedBarChart {
       return b["index"] - a["index"];
     });
     vis.nodeInfo = vis.nodeInfo.filter((n) => !n.isRegion);
-    // console.log(vis.nodeInfo);
   }
 
   // Prepare data and scales
