@@ -8,12 +8,12 @@ class Sankey {
     this.config = {
       parentElement: _config.parentElement,
       containerWidth: 1100,
-      containerHeight: 2400,
+      containerHeight: 3000,
       margin: {
-        top: 150,
+        top: 100,
         right: 50,
         bottom: 100,
-        left: 200,
+        left: 50,
       },
       tooltipPadding: 15,
     };
@@ -40,10 +40,6 @@ class Sankey {
         `translate(${vis.config.margin.left},${vis.config.margin.top})`
       );
 
-    vis.data = vis.data.sort(function (a, b) {
-      return b["Plastic_Waste"] - a["Plastic_Waste"];
-    });
-
     // Derive nodes and links from the data
     vis.data.forEach(function (d) {
       vis.nodes.push({ name: d.Region });
@@ -61,16 +57,25 @@ class Sankey {
   updateVis() {
     let vis = this;
 
+    vis.renderVis();
+  }
+
+  renderVis() {
+    let vis = this;
+
     // Create the Sankey layout
     let sankey = d3
       .sankey()
       .nodeId(function (d) {
         return d.name;
       })
+      .nodeSort((a, b) => {
+        return a["Plastic_Waste"] - b["Plastic_Waste"];
+      })
       .nodeWidth(15)
-      .nodePadding(100)
+      .nodePadding(10)
       .extent([
-        [0, 0],
+        [vis.config.margin.left, vis.config.margin.top],
         [
           vis.config.containerWidth -
             vis.config.margin.left -
@@ -87,6 +92,9 @@ class Sankey {
       links: vis.links.map((d) => Object.assign({}, d)),
     });
 
+    console.log("node", nodes);
+    console.log("links", links);
+
     // Draw links
     vis.linkPath = vis.chart
       .selectAll(".link")
@@ -98,7 +106,7 @@ class Sankey {
       })
       .attr("d", d3.sankeyLinkHorizontal())
       .style("stroke-width", function (d) {
-        return Math.max(1, d.width);
+        return 3;
       })
       .style("fill", "none");
 
@@ -111,6 +119,7 @@ class Sankey {
           .style("top", event.pageY + vis.config.tooltipPadding + "px").html(`
           <div>${d.source.name}</div>
           <div>${d.target.name}</div>
+          <div>Plastic waste: ${d.target.value / 1000}</div>
        
       `);
       })
@@ -132,6 +141,7 @@ class Sankey {
         return d.y0;
       })
       .attr("height", function (d) {
+        console.log("d.y1 - d.y0", d.y1 - d.y0);
         return d.y1 - d.y0;
       })
       .attr("width", function (d) {
@@ -139,11 +149,5 @@ class Sankey {
       })
       .style("fill", "steelblue")
       .style("opacity", 0.7);
-
-    vis.renderVis();
-  }
-
-  renderVis() {
-    // You can add any additional rendering logic or interactions here
   }
 }
