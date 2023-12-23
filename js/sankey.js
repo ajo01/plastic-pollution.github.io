@@ -15,7 +15,7 @@ class Sankey {
         top: 150,
         right: 0,
         bottom: 100,
-        left: 50,
+        left: 20,
       },
       tooltipPadding: 15,
     };
@@ -33,7 +33,8 @@ class Sankey {
       .select(vis.config.parentElement)
       .append("svg")
       .attr("width", vis.config.containerWidth)
-      .attr("height", vis.config.containerHeight);
+      .attr("height", vis.config.containerHeight)
+      .attr("class", "sankey-svg");
 
     vis.chart = vis.svg
       .append("g")
@@ -44,8 +45,8 @@ class Sankey {
 
     // Derive nodes and links from the data
     vis.data.forEach(function (d) {
-      vis.nodes.push({ name: d.Region });
-      vis.nodes.push({ name: d.Country });
+      vis.nodes.push({ name: d.Region, isRegion: true });
+      vis.nodes.push({ name: d.Country, isRegion: false });
       vis.links.push({
         source: d.Region,
         target: d.Country,
@@ -92,9 +93,6 @@ class Sankey {
       nodes: vis.nodes.map((d) => Object.assign({}, d)),
       links: vis.links.map((d) => Object.assign({}, d)),
     });
-
-    console.log("node", nodes);
-    console.log("links", links);
 
     // Draw links
     vis.linkPath = vis.chart
@@ -146,7 +144,6 @@ class Sankey {
         return d.y0;
       })
       .attr("height", function (d) {
-        // console.log("d.y1 - d.y0", d.y1 - d.y0);
         return d.y1 - d.y0;
       })
       .attr("width", function (d) {
@@ -154,5 +151,38 @@ class Sankey {
       })
       .style("fill", "white")
       .style("opacity", 0.8);
+
+    vis.nodeRect
+      .on("mouseover", (event, d) => {
+        d3
+          .select("#tooltip")
+          .style("display", "block")
+          .style("left", event.pageX + vis.config.tooltipPadding + "px")
+          .style("top", event.pageY + vis.config.tooltipPadding + "px").html(`
+          <div>${d.y0}</div>
+          <div>${d.y1}</div>
+       
+      `);
+      })
+      .on("mouseleave", () => {
+        d3.select("#tooltip").style("display", "none");
+      });
+
+    vis.nodesLabels = vis.chart
+      .selectAll(".node-label")
+      .data(nodes)
+      .enter()
+      .append("text")
+      .attr("class", "node-label")
+      .text((d) => {
+        if (!d.isRegion) {
+          return d.name;
+        }
+      })
+      .attr("x", 860)
+      .attr("y", (d) => {
+        return -(d.y0 + d.y1) / 2;
+      })
+      .attr("text-anchor", "end");
   }
 }

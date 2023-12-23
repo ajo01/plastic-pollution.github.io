@@ -13,6 +13,14 @@ body {
   text-transform: uppercase;
 }
 
+.sankey-svg {
+  transform: scale(1, -1);
+}
+
+.node-label {
+  transform: scale(1, -1);
+}
+
 .container {
   display: flex;
 }
@@ -31,6 +39,10 @@ body {
 
 text {
   fill: rgb(240, 240, 240);
+}
+
+.node-label {
+  font-size: 12px;
 }
 
 circle {
