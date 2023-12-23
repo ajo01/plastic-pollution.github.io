@@ -7,7 +7,7 @@ class LinkedBarChart {
     this.config = {
       parentElement: _config.parentElement,
       containerWidth: 600,
-      containerHeight: 3000,
+      containerHeight: 2900,
       margin: {
         top: 100,
         right: 50,
@@ -102,7 +102,8 @@ class LinkedBarChart {
     vis.nodeInfo = nodeInfo.sort(function (a, b) {
       return b["index"] - a["index"];
     });
-    console.log(nodeInfo);
+    vis.nodeInfo = vis.nodeInfo.filter((n) => !n.isRegion);
+    console.log(vis.nodeInfo);
   }
 
   // Prepare data and scales
@@ -140,38 +141,26 @@ class LinkedBarChart {
       .join("rect")
       .attr("class", (d) => colorClass(d.Region))
       .attr("x", 0)
-      .attr("y", (d) => vis.yScale(d["Country"]))
+      .attr("y", (d, i) => {
+        return vis.nodeInfo[i].y0;
+      })
       .attr("width", vis.width)
-      .attr("height", (d, i) => vis.nodeInfo[i].y1 - vis.nodeInfo[i].y0)
+      .attr("height", (d, i) =>
+        Math.max(2, vis.nodeInfo[i].y1 - vis.nodeInfo[i].y0)
+      )
       .style("fill-opacity", 0.1);
 
-    // vis.bar = vis.chart
-    //   .selectAll(".bar")
-    //   .data(vis.data)
-    //   .join("rect")
-    //   .attr("class", (d) => `bar ${colorClass(d.Region)}`)
-    //   .attr("x", 0)
-    //   .attr("y", (d) => vis.yScale(d["Country"]))
-    //   .attr("width", (d) => vis.xScale(d["Inadequately_Managed"]))
-    //   .attr("height", vis.yScale.bandwidth());
-
-    // vis.chart
-    //   .selectAll(".tick-label")
-    //   .data(vis.data)
-    //   .enter()
-    //   .append("text")
-    //   .attr("class", "tick-label")
-    //   .attr("x", function (d) {
-    //     return vis.xScale(d["Inadequately_Managed"]) + 15;
-    //   })
-    //   .attr("y", function (d) {
-    //     return vis.yScale(d["Country"]) + vis.yScale.bandwidth() - 4;
-    //   })
-    //   .text(function (d) {
-    //     return `${d["Inadequately_Managed"]}%`;
-    //   })
-    //   .style("text-anchor", "middle")
-    //   .style("font-size", "10px");
+    vis.bar = vis.chart
+      .selectAll(".bar")
+      .data(vis.data)
+      .join("rect")
+      .attr("class", (d) => `bar ${colorClass(d.Region)}`)
+      .attr("x", 0)
+      .attr("y", (d, i) => vis.nodeInfo[i].y0)
+      .attr("width", (d) => vis.xScale(d["Inadequately_Managed"]))
+      .attr("height", (d, i) =>
+        Math.max(2, vis.nodeInfo[i].y1 - vis.nodeInfo[i].y0)
+      );
 
     // const handleTooltip = (el) =>
     //   el.each(function (d, i) {
