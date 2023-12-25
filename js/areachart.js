@@ -12,7 +12,7 @@ class AreaChart {
         top: 150,
         right: 0,
         bottom: 100,
-        left: 80,
+        left: 70,
       },
       tooltipPadding: 10,
     };
@@ -27,6 +27,8 @@ class AreaChart {
     vis.data = vis.data.sort(function (a, b) {
       return a["Plastic_Waste"] - b["Plastic_Waste"];
     });
+
+    vis.nodeInfo = nodeInfo;
 
     vis.width =
       vis.config.containerWidth -
@@ -79,6 +81,17 @@ class AreaChart {
     vis.yScale.domain(vis.data.map((d) => d.Country));
     vis.radiusScale.domain([0, d3.max(vis.data, (d) => d.GDP)]);
 
+    vis.nodeInfo = nodeInfo.sort(function (a, b) {
+      return a["index"] - b["index"];
+    });
+    vis.nodeInfo = vis.nodeInfo.filter((n) => !n.isRegion);
+
+    vis.getYPos = (i) => {
+      return (
+        vis.config.containerHeight - vis.config.margin.top - vis.nodeInfo[i].y1
+      );
+    };
+
     vis.renderVis();
   }
 
@@ -100,13 +113,22 @@ class AreaChart {
       }
     };
 
+    const getYPos = (i) => {
+      return (
+        vis.config.containerHeight - vis.config.margin.top - vis.nodeInfo[i].y1
+      );
+    };
+
+    const getHeight = (i) =>
+      Math.max(2, vis.nodeInfo[i].y1 - vis.nodeInfo[i].y0);
+
     vis.circle = vis.chart
       .selectAll(".point")
       .data(vis.data)
       .join("circle")
       .attr("class", (d) => `point ${colorClass(d.Region)}`)
       .attr("cx", 0)
-      .attr("cy", (d) => vis.yScale(d.Country) + vis.yScale.bandwidth() / 2)
+      .attr("cy", (d, i) => getYPos(i) + getHeight(i) / 2)
       .attr("r", (d) => vis.radiusScale(d.GDP));
 
     vis.circle
@@ -117,7 +139,7 @@ class AreaChart {
           .style("left", event.pageX + vis.config.tooltipPadding + "px")
           .style("top", event.pageY + vis.config.tooltipPadding + "px").html(`
         <div>${d.Country}</div>
-        <div>Total GDP: $${numberWithCommas(Math.round(d.GDP))} billions</div>
+        <div>GDP per capita: $${numberWithCommas(Math.round(d.GDP))}</div>
       `);
       })
       .on("mouseleave", () => {

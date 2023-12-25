@@ -9,7 +9,7 @@ class Sankey {
   constructor(_config, data) {
     this.config = {
       parentElement: _config.parentElement,
-      containerWidth: 900,
+      containerWidth: 850,
       containerHeight: 3150,
       margin: {
         top: 150,
@@ -27,6 +27,10 @@ class Sankey {
 
   initVis() {
     let vis = this;
+
+    vis.data = vis.data.sort(function (a, b) {
+      return a["Plastic_Waste"] - b["Plastic_Waste"];
+    });
 
     // Set up SVG and chart dimensions
     vis.svg = d3
@@ -53,6 +57,21 @@ class Sankey {
         value: d.Plastic_Waste,
       });
     });
+
+    vis.chart
+      .append("text")
+      .attr("x", vis.config.margin.left)
+      .attr("y", -2900)
+      .text("Region")
+      .style("font-size", "12px");
+
+    vis.chart
+      .append("text")
+      .attr("x", vis.config.containerWidth - 30)
+      .attr("y", -2900)
+      .text("Plastic waste generation by country")
+      .style("text-anchor", "end")
+      .style("font-size", "12px");
 
     vis.updateVis();
   }
@@ -181,7 +200,7 @@ class Sankey {
           return d.name;
         }
       })
-      .attr("x", 860)
+      .attr("x", vis.config.containerWidth - 40)
       .attr("y", (d) => {
         return -(d.y0 + d.y1) / 2 + 4;
       })

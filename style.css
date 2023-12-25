@@ -18,7 +18,8 @@ body {
 }
 
 .node-label,
-.node-label-narses {
+.node-label-narses,
+.sankey-svg text {
   transform: scale(1, -1);
 }
 

@@ -14,25 +14,6 @@ d3.csv("data/output.csv").then((data) => {
     }
   });
 
-  // // initialize chart
-  bar = new BarChart(
-    {
-      parentElement: "#vis",
-    },
-    data
-  );
-  // render chart
-  bar.updateVis();
-
-  area = new AreaChart(
-    {
-      parentElement: "#area",
-    },
-    data
-  );
-  // render chart
-  area.updateVis();
-
   sankey = new Sankey(
     {
       parentElement: "#sankey",
@@ -48,4 +29,13 @@ d3.csv("data/output.csv").then((data) => {
     data
   );
   linkedBarChart.updateVis();
+
+  area = new AreaChart(
+    {
+      parentElement: "#area",
+    },
+    data
+  );
+  // render chart
+  area.updateVis();
 });
