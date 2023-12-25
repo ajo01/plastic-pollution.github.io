@@ -129,7 +129,7 @@ class AreaChart {
           .style("left", event.pageX + vis.config.tooltipPadding + "px")
           .style("top", event.pageY + vis.config.tooltipPadding + "px").html(`
         <div>${d.Country}</div>
-        <div>Total GDP: $${numberWithCommas(Math.round(d.GDP))} billions</div>
+        <div>GDP per capita: $${numberWithCommas(Math.round(d.GDP))}</div>
       `);
       })
       .on("mouseleave", () => {
