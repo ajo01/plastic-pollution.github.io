@@ -153,7 +153,7 @@ class LinkedBarChart {
       .attr("y", (d, i) => getYPos(i))
       .attr("width", vis.width)
       .attr("height", (d, i) => getHeight(i))
-      .style("fill-opacity", 0.3);
+      .style("fill-opacity", 0.15);
 
     vis.bar = vis.chart
       .selectAll(".bar")
@@ -164,6 +164,22 @@ class LinkedBarChart {
       .attr("y", (d, i) => getYPos(i))
       .attr("width", (d) => vis.xScale(d["Inadequately_Managed"]))
       .attr("height", (d, i) => getHeight(i));
+
+    vis.chart
+      .selectAll(".tick-label")
+      .data(vis.data)
+      .enter()
+      .append("text")
+      .attr("class", "tick-label")
+      .attr("x", (d) => vis.xScale(d["Inadequately_Managed"]) + 10)
+      .attr(
+        "y",
+        (d, i) => getYPos(i) + (vis.nodeInfo[i].y1 - vis.nodeInfo[i].y0) / 2 + 3
+      )
+      .text(function (d) {
+        return `${d["Inadequately_Managed"]}%`;
+      })
+      .style("font-size", "10px");
 
     const handleTooltip = (el) =>
       el.each(function (d, i) {
