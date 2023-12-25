@@ -58,6 +58,21 @@ class Sankey {
       });
     });
 
+    vis.chart
+      .append("text")
+      .attr("x", vis.config.margin.left)
+      .attr("y", -2900)
+      .text("Region")
+      .style("font-size", "12px");
+
+    vis.chart
+      .append("text")
+      .attr("x", vis.config.containerWidth - 30)
+      .attr("y", -2900)
+      .text("Plastic waste generation by country")
+      .style("text-anchor", "end")
+      .style("font-size", "12px");
+
     vis.updateVis();
   }
 
