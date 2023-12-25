@@ -28,6 +28,10 @@ class Sankey {
   initVis() {
     let vis = this;
 
+    vis.data = vis.data.sort(function (a, b) {
+      return a["Plastic_Waste"] - b["Plastic_Waste"];
+    });
+
     // Set up SVG and chart dimensions
     vis.svg = d3
       .select(vis.config.parentElement)
