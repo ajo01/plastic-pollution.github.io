@@ -19,3 +19,6 @@ https://www.science.org/doi/10.1126/science.1260352
 
 GDP Per Capita - World Bank
 https://ourworldindata.org/grapher/gdp-per-capita-worldbank
+
+GDP by Country 1999-2022 (GDP in billions of dollars) - Kaggle
+https://www.kaggle.com/datasets/alejopaullier/-gdp-by-country-1999-2022/
